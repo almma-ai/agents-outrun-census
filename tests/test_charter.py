@@ -14,6 +14,8 @@ FIX = Path(__file__).parent / "fixtures"
 EXAMPLE_RAW = (FIX / "estimate-intake.charter.json").read_bytes()
 EXAMPLE = json.loads(EXAMPLE_RAW)
 SCHEMA = json.loads((FIX / "charter-0.1.2.schema.json").read_text())
+SCHEMA_013 = json.loads((FIX / "charter-0.1.3.schema.json").read_text())
+EXAMPLE_013 = json.loads((FIX / "estimate-intake-0.1.3.charter.json").read_bytes())
 
 
 def pts(c):
@@ -118,3 +120,19 @@ class Attestation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Spec013(unittest.TestCase):
+    def test_v013_example_with_binding_validates_and_scores_the_same(self):
+        self.assertEqual(validate(EXAMPLE_013, SCHEMA_013), [])
+        self.assertIn("binding", EXAMPLE_013)
+        old = {k: v for k, v in EXAMPLE_013.items() if k != "binding"}
+        old["spec"] = "delegation-charter/0.1.2"
+        self.assertEqual(score_charter(EXAMPLE_013)["charter_score"], score_charter(old)["charter_score"],
+                         "a binding is optional and does not change the Charter Score")
+
+    def test_v013_schema_is_pinned(self):
+        from census.charter import SCHEMA_URLS
+        self.assertIn("delegation-charter/0.1.3", SCHEMA_URLS)
+        self.assertIn("/schema/charter-0.1.3.schema.json", SCHEMA_URLS["delegation-charter/0.1.3"])
+
