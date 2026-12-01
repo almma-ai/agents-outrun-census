@@ -2,8 +2,8 @@
 
 ## 0.2.1 · 2026-12-01 · manifest 1.0
 - `census check` and `census sign` accept charters written to Delegation Charter Specification v0.1.3,
-  which adds the optional `binding` (agent fingerprint). The schema is pinned to the v0.1.3 pull request's
-  head commit; repin to the merge commit before tagging.
+  which adds the optional `binding` (agent fingerprint). The schema is pinned to the commit that merged
+  v0.1.3 into the specification (5e50e52).
 - A binding does not change the Charter Score: it is optional, and the score measures how the terms are written.
 
 ## 0.2.0 · 2026-11-10 · manifest 1.0

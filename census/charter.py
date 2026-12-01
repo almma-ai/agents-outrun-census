@@ -44,9 +44,8 @@ LIMIT_FIELDS = ["max_tool_calls_per_run", "max_spend_per_run", "rate_limit_per_h
 SCHEMA_URLS = {
     "delegation-charter/0.1.2":
         "https://raw.githubusercontent.com/almma-ai/delegation-charter/cc625c9b1eb040bf5542a198f2dc680f7df4807b/schema/charter-0.1.2.schema.json",
-    # Pinned to the v0.1.3 pull request's head; repin to the merge commit before releasing.
     "delegation-charter/0.1.3":
-        "https://raw.githubusercontent.com/almma-ai/delegation-charter/8fedd9d154df26aa595b9c1987bcbe4f5024e842/schema/charter-0.1.3.schema.json",
+        "https://raw.githubusercontent.com/almma-ai/delegation-charter/5e50e52fae7337ab7a7c817c5883ff4b32b7a4e5/schema/charter-0.1.3.schema.json",
 }
 
 
