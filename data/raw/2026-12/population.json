@@ -1,0 +1,9 @@
+{
+ "claude_code_subagent": 312320,
+ "copilot_custom_agent": 126720,
+ "crewai": 13615,
+ "langgraph": 9008,
+ "a2a_agent_card": 580,
+ "mcp_client_config": 92544,
+ "librechat_config": 219
+}
